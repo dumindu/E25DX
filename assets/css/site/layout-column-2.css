@@ -77,6 +77,10 @@ body.model-open {
     flex-direction: row;
   }
 
+  #content-wrapper {
+    max-width: calc(80% - 1px);
+  }
+
   main {
     width: 80svw;
     padding: 0 var(--padding_x2);
