@@ -12,53 +12,58 @@
 		</time>
 	{{ end }}
 
-	{{ with index site.Data site.Language.Lang .Section "sidebar" }}
+	{{ $data := index site.Data site.Language.Lang page.Section "sidebar" }}
+	{{ with $data }}
+		{{ $prevPageHref := "" }}
+		{{ $nextPageHref := "" }}
 
-		{{ $prevPageTitle := "" -}}
-		{{ $nextPageTitle := "" -}}
-		{{ $prevPageHref := "" -}}
-		{{ $nextPageHref := "" -}}
+		{{ $url := split $.Permalink "/" }}
+		{{ $urlPageSlug := index $url (sub (len $url) 2) }}
 
-		{{ $url := split $.Permalink "/" -}}
-		{{ $urlPageSlug := index $url (sub (len $url) 2) -}}
-		{{ $isSectionIndex := eq $urlPageSlug $.Section -}}
-		{{ $isActivePagePassed := false -}}
-		{{ $isNextPagePassed := false -}}
+		{{ $isActivePagePassed := false }}
+		{{ $isNextPagePassed := false }}
 
-		{{ range $group := . }}
-			{{ if $isNextPagePassed -}}
-				{{ break -}}
-			{{ end -}}
+		{{ range $data }}
+			{{ if $isNextPagePassed }}
+				{{ break }}
+			{{ end }}
 
-			{{ range $page := $group.pages -}}
-				{{ $pageSlug := $page.title | urlize | replaceRE `\.` "-" -}}
-				{{ $isActivePage := or $isSectionIndex (eq $urlPageSlug $pageSlug) -}}
+	        {{ $subSection := .subSection }}
+			{{ range .pages }}
+				{{ $slug := .title | urlize | replaceRE `\.` "-" }}
+	            {{ $href := printf "%s%s/%s/" site.Home.Permalink page.Section $slug }}
+	            {{ $isActivePage := false }}
 
-				{{ if $isActivePagePassed -}}
-					{{ $nextPageTitle = $page.title -}}
-					{{ $nextPageHref = printf "%s%s/%s/" site.Home.Permalink $.Section $pageSlug -}}
-					{{ $isNextPagePassed = true -}}
-					{{ break -}}
-				{{ else if $isActivePage -}}
-					{{ $isActivePagePassed = true -}}
-				{{ else -}}
-					{{ $prevPageTitle = $page.title -}}
-					{{ $prevPageHref = printf "%s%s/%s/" site.Home.Permalink $.Section $pageSlug -}}
-				{{ end -}}
-			{{ end -}}
-		{{ end -}}
+                {{ with $subSection }}
+                    {{ $href = printf "%s%s/%s/%s/" site.Home.Permalink page.Section . $slug }}
+                    {{ $isActivePage = and (eq $urlPageSlug $slug) (.) (eq (index $url (sub (len $url) 3)) .) }}
+                {{ else }}
+                    {{ $isActivePage = and (eq $urlPageSlug $slug) (eq (index $url (sub (len $url) 3)) page.Section) }}
+                {{ end }}
 
-		{{ if ne $prevPageHref "" -}}
+				{{ if $isActivePagePassed }}
+					{{ $nextPageHref = $href }}
+					{{ $isNextPagePassed = true }}
+					{{ break }}
+				{{ else if $isActivePage }}
+					{{ $isActivePagePassed = true }}
+				{{ else }}
+					{{ $prevPageHref = $href }}
+				{{ end }}
+			{{ end }}
+		{{ end }}
+
+		{{ if ne $prevPageHref "" }}
 		<a href="{{ $prevPageHref }}">{{ partial "icon.html" "keyboard_arrow_left" }} {{ i18n "previous" }}</a>
-		{{ else -}}
+		{{ else }}
 		<a class="hidden">{{ partial "icon.html" "keyboard_arrow_left" }} {{ i18n "previous" }}</a>
-		{{ end -}}
+		{{ end }}
 
-		{{ if ne $nextPageHref "" -}}
+		{{ if ne $nextPageHref "" }}
 		<a href="{{ $nextPageHref }}">{{ i18n "next" }} {{ partial "icon.html" "keyboard_arrow_right" }}</a>
-		{{ else -}}
+		{{ else }}
 		<a class="hidden">{{ i18n "next" }} {{ partial "icon.html" "keyboard_arrow_right" }}</a>
-		{{ end -}}
+		{{ end }}
 
-	{{ end -}}
+	{{ end }}
 </footer>
