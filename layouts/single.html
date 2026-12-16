@@ -24,6 +24,7 @@
 		(resources.Get "css/components/checkbox.css")
 		(resources.Get "css/components/code-window.css")
 		(resources.Get "css/components/chroma.css")
+		(resources.Get "css/components/lightbox.css")
 		(resources.Get "css/components/tabs.css")
 		(resources.Get "css/components/accordion-vertical-tabs.css")
 		(resources.Get "css/site/header.css")
@@ -78,12 +79,14 @@
 		</main>
 
 		{{ partial "site/footer.html" . }}
+	    {{ partial "components/lightbox.html" . }}
 	</div>
 
 	<div id="off-canvas-model"></div>
 
 	{{ $js := slice
 		(resources.Get "js/components/dropdown.js")
+		(resources.Get "js/components/lightbox.js")
 		(resources.Get "js/components/tab-group.js")
 		(resources.Get "js/site/color-preference.js")
 		(resources.Get "js/site/off-canvas.js")
