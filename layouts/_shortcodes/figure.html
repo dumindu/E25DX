@@ -1,0 +1,4 @@
+<figure {{ with .Get "class" }} class="{{ . }}"{{end}}>
+    {{- .Inner | markdownify -}}
+    {{- with .Get "caption" }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>

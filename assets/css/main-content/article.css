@@ -264,6 +264,16 @@
   border-radius: var(--radius);
 }
 
+#article-body figure img {
+  cursor: zoom-in;
+}
+
+#article-body figcaption {
+  font-size: .8em;
+  color: var(--color-fade);
+  text-align: center;
+}
+
 /* Spacing */
 #article-body .highlight,
 #article-body blockquote,
@@ -272,6 +282,8 @@
 #article-body .code-window,
 #article-body iframe,
 #article-body p,
+#article-body figure,
+#article-body figcaption,
 #article-body table {
   margin-top: 1em;
 }
@@ -290,6 +302,7 @@
 #article-body li .tabs,
 #article-body li .code-window,
 #article-body li iframe,
+#article-body figure,
 #article-body li table {
   margin-bottom: 1em;
 }
